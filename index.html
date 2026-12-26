@@ -31,6 +31,7 @@
 
   <label>Course of Study</label>
   <input id="course" placeholder="Enter your course">
+  <p id="error" style="color:red;"></p>
 
   <button onclick="generate()">Generate My Card</button>
 </div>
@@ -44,10 +45,22 @@
 
 <script>
 function generate() {
-  document.getElementById('cName').textContent = document.getElementById('name').value;
-  document.getElementById('cSchool').textContent = document.getElementById('school').value;
-  document.getElementById('cCourse').textContent = document.getElementById('course').value;
+  let name = document.getElementById('name').value.trim();
+  let school = document.getElementById('school').value.trim();
+  let course = document.getElementById('course').value.trim();
+  let error = document.getElementById('error');
+
+  if (name === "" || school === "" || course === "") {
+    error.textContent = "Please fill in all fields.";
+    return;
+  }
+
+  error.textContent = "";
+  document.getElementById('cName').textContent = name;
+  document.getElementById('cSchool').textContent = school;
+  document.getElementById('cCourse').textContent = course;
   document.getElementById('card').style.display = 'block';
+}
 }
 </script>
 
